@@ -1,44 +1,26 @@
 package main
 
-import (
-	"fmt"
-	"strconv"
-	"strings"
-)
+import "fmt"
 
-func LogAnalyzer(str string) string {
-	count := map[string]int{}
-	logs := strings.Split(str, ";")
-	for _, log := range logs {
-		parts := strings.Fields(log)
-		ip := parts[0]
-		status, _ := strconv.Atoi(parts[1])
-		if status >= 500 && status <= 599 {
-			count[ip]++
-		}
+func getConcatenation(nums []int) []int {
+	result := []int{}
+
+	for _, val := range nums {
+		result = append(result, val)
 	}
 
-	if len(count) == 0 {
-		return "none"
+	for _, val := range result {
+		result = append(result, val)
 	}
 
-	best := ""
-	biggest := 0
-
-	for ip, total := range count {
-		if total > biggest || (total == biggest && ip < best) {
-			biggest = total
-			best = ip
-		}
-	}
-
-	return best
+	return result
 }
 
 func main() {
 
-	log := "10.0.0.1 500;10.0.0.2 200;10.0.0.1 502;10.0.0.3 503"
-
-	fmt.Println(LogAnalyzer(log))
+	arr := []int{1, 1, 2, 3, 4}
+	arr2 := []int{15, 15, 22, 22}
+	fmt.Println(getConcatenation(arr))  // esperado: 10
+	fmt.Println(getConcatenation(arr2)) // esperado: 20
 
 }
